@@ -1,0 +1,17 @@
+# Raw GitHub dumps — large, regenerable
+raw/
+
+# Per-run intermediates
+candidates.json
+classified.ndjson
+classified.dedup.json
+classified.err
+.full_names.txt
+.done.txt
+.all.txt
+.missing.txt
+
+# OS / editor cruft
+.DS_Store
+*.swp
+*~

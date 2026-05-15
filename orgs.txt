@@ -1,0 +1,70 @@
+# GitHub orgs to enumerate. One per line. # starts a comment.
+# Order doesn't matter; results are unioned and deduped downstream.
+
+# Core / IOG / Foundation
+input-output-hk
+IntersectMBO
+cardano-foundation
+Emurgo
+pragma-org
+
+# Aiken / Plutus / OpShin / Scalus
+aiken-lang
+opshin
+OpShin
+Plutonomicon
+HarmonicLabs
+scalus3
+
+# Off-chain SDKs and frameworks
+MeshJS
+Anastasia-Labs
+bloxbean
+Python-Cardano
+spacebudz
+butaneprotocol
+StricaHQ
+strica-io
+
+# Infrastructure (chain access, indexers, node forks)
+blockfrost
+CardanoSolutions
+cardanosolutions
+cardano-scaling
+txpipe
+Tx-Pipe
+demeter-run
+maestro-org
+dcSpark
+blinklabs-io
+
+# dApps and protocols
+SundaeSwap-finance
+minswap
+WingRiders
+IndigoProtocol
+LiqwidFinance
+Charli3-Official
+geniusyield
+JPG-Store
+GameChangerFinance
+
+# Independent / community
+mlabs-haskell
+lambdasistemi
+easy1staking-com
+cardano-community
+zivana-labs
+orcfax
+midnightntwrk
+
+# Hyperion / SPO tools / misc
+Hyperion-BT
+spo-kissa
+nau-labs
+vellum-labs
+World-Mobile-Team
+catalyst-team
+summon-platform
+milkomeda-com
+paima-engine

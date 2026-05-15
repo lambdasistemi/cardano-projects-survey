@@ -1,0 +1,10 @@
+# GitHub topics to search. One per line. # starts a comment.
+# Each topic is queried with --updated >= cutoff and --archived=false.
+
+cardano
+cardano-blockchain
+cardano-node
+cardano-smart-contracts
+plutus
+aiken
+ouroboros
