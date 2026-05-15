@@ -85,6 +85,34 @@ present in canonical IOG repos — the pioneer-program covers vesting and
 auction; production Haskell escrow now lives mostly in MLabs / commercial
 codebases.
 
+### Scalus (Scala 3 — on-chain *and* off-chain)
+
+Scalus is unusual because it can ship the **on-chain validator** and the
+**off-chain tx builder** from one Scala 3 codebase, compiled to Plutus V3
+on-chain and to JVM bytecode (or via Scala.js to the browser) off-chain.
+The `scalus3/scalus` repo contains an explicit escrow reference (validator +
+off-chain + emulator-based tests) — the only stack in this recipe that
+ships a complete bidirectional escrow example end-to-end.
+
+| concern | side | url |
+|---------|------|-----|
+| datum + redeemer (`Config` case class + `Action` enum, `derives FromData, ToData`) | onchain | [scalus3/scalus/scalus-examples/.../EscrowValidator.scala#L20-L33](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/escrow/EscrowValidator.scala#L20-L33) |
+| three-branch validator (Deposit / Pay / Refund) | onchain | [scalus3/scalus/scalus-examples/.../EscrowValidator.scala#L48-L75](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/escrow/EscrowValidator.scala#L48-L75) |
+| `tx.isSignedBy(pkh)` + own-input/output lookup by credential | onchain | [scalus3/scalus/scalus-examples/.../EscrowValidator.scala#L110-L125](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/escrow/EscrowValidator.scala#L110-L125) |
+| `txInfo.getValidityStartTime` POSIXTime interval handling (vesting reference) | onchain | [scalus3/scalus/scalus-examples/.../VestingValidator.scala#L68-L75](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/vesting/VestingValidator.scala#L68-L75) |
+| lock tx: `Tx().from(...).payToContract(addr, Amount.ada(...), toPlutusData(datum))` | offchain | [scalus3/scalus/scalus-examples/.../EscrowOffchain.scala#L76-L89](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/escrow/EscrowOffchain.scala#L76-L89) |
+| spend: `ScriptTx().collectFrom(utxo, redeemer).attachSpendingValidator(script).withRequiredSigners(...)` | offchain | [scalus3/scalus/scalus-examples/.../EscrowOffchain.scala#L203-L228](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/escrow/EscrowOffchain.scala#L203-L228) |
+| compile to UPLC: `compileWithOptions(...).toUplc(true).plutusV3.doubleCborHex` | both | [scalus3/scalus/scalus-examples/.../EscrowOffchain.scala#L45-L50](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/main/scala/scalus/examples/escrow/EscrowOffchain.scala#L45-L50) |
+| emulator-based test (deposit → pay flow, `ExUnits` cost assertions) | onchain | [scalus3/scalus/scalus-examples/.../EscrowTest.scala#L17-L60](https://github.com/scalus3/scalus/blob/4a8ba40bd0acb5f98b26b6e677387e8e3ea094f7/scalus-examples/jvm/src/test/scala/scalus/examples/escrow/EscrowTest.scala#L17-L60) |
+
+**State of Scalus in 2026:** Production-ready and uniquely full-stack — same
+codebase yields the validator (Plutus V1/V2/V3), the JVM/JS off-chain
+builder, and an in-process emulator for tests. The off-chain layer rests on
+bloxbean's cardano-client-lib (so the tx-builder ergonomics inherit from
+there). Ecosystem is much smaller than Aiken or PlutusTx — production
+shipping is niche; the sweet spot is teams with Scala expertise that want
+one codebase across validator + backend + frontend.
+
 ### OpShin (Python compiles to UPLC)
 
 OpShin is actively developed but production deployments are rare; the
@@ -211,7 +239,8 @@ building.
 
 - **No canonical 2-party-with-deadline Aiken escrow.** Examples either show
   the path shape (`Deposit | Pay | Refund` triples) or the deadline pattern,
-  but not both in one annotated validator.
+  but not both in one annotated validator. (Scalus, oddly, does — see the
+  Scalus section.)
 - **PlutusTx production escrow is rare.** New work has moved to Aiken;
   the IOG repos cover vesting and auction, not bidirectional escrow.
 - **OpShin production deployments are scarce.** The strongest pointer is a
