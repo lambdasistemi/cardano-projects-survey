@@ -62,8 +62,8 @@ If `gh` is not authenticated, stop and ask the user to run `gh auth login`.
 
 If the user wants new orgs or topics, edit the config files **before** running the pipeline:
 
-- New org: append one line to [`orgs.txt`](./orgs.txt). Group under an appropriate comment block.
-- New topic: append one line to [`topics.txt`](./topics.txt).
+- New org: append one line to [`orgs.txt`](../../orgs.txt). Group under an appropriate comment block.
+- New topic: append one line to [`topics.txt`](../../topics.txt).
 - New activity window: pass `CUTOFF=YYYY-MM-DD` to `update.sh`.
 
 ### Step 3: Run the pipeline
@@ -139,8 +139,8 @@ investigate — it's almost always a fingerprint logic regression, not a real ch
 
 ## References
 
-- [README.md](./README.md) — user-facing description of the dataset
-- [orgs.txt](./orgs.txt) — org enumeration list
-- [topics.txt](./topics.txt) — topic search list
-- [scripts/classify-one.sh](./scripts/classify-one.sh) — per-repo classifier
-- [scripts/05-aggregate.sh](./scripts/05-aggregate.sh) — final CSV/JSON/summary builder
+- [README.md](../../README.md) — user-facing description of the dataset
+- [orgs.txt](../../orgs.txt) — org enumeration list
+- [topics.txt](../../topics.txt) — topic search list
+- [scripts/classify-one.sh](../../scripts/classify-one.sh) — per-repo classifier
+- [scripts/05-aggregate.sh](../../scripts/05-aggregate.sh) — final CSV/JSON/summary builder
